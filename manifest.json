@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "TrackMan AI Data Puller",
+  "version": "3.0",
+  "description": "Pulls shot data from TrackMan dynamic reports, formats it as an AI coaching prompt, and saves each session as a Google Sheet in Drive.",
+  "permissions": [
+    "activeTab",
+    "clipboardWrite",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web-dynamic-reports.trackmangolf.com/*",
+    "https://golf-player-activities.trackmangolf.com/*",
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

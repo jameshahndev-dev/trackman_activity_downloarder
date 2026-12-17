@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { width: 360px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 15px; margin: 0; background-color: #f9fafb; }
+    h3 { margin-top: 0; color: #111827; }
+    .row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; font-size: 12px; color: #374151; }
+    select { flex: 1; padding: 4px; }
+    .buttons { display: flex; gap: 8px; }
+    button { background-color: #e02424; color: white; border: none; padding: 10px; flex: 1; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    button:hover { background-color: #c81e1e; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    #saveBtn { background-color: #1a73e8; }
+    #saveBtn:hover { background-color: #1558b0; }
+    #status a { color: #1a73e8; }
+    #status { font-size: 12px; color: #374151; margin-top: 10px; min-height: 16px; }
+    textarea { box-sizing: border-box; width: 100%; height: 180px; margin-top: 8px; font-size: 11px; font-family: monospace; display: none; border: 1px solid #d1d5db; border-radius: 4px; padding: 8px; background-color: #fff; }
+    details { margin-top: 12px; font-size: 12px; color: #374151; }
+    summary { cursor: pointer; font-weight: bold; }
+    details label { display: block; margin-top: 8px; }
+    details input { box-sizing: border-box; width: 100%; padding: 5px; margin-top: 2px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 12px; }
+    #saveSettings { margin-top: 8px; background-color: #374151; flex: none; width: 100%; padding: 6px; }
+  </style>
+</head>
+<body>
+  <h3>TrackMan AI Pipeline</h3>
+  <div class="row"><label for="units">Units</label>
+    <select id="units">
+      <option value="imperial">Imperial (mph, yards)</option>
+      <option value="metric">Metric (km/h, meters)</option>
+    </select>
+  </div>
+  <div class="buttons">
+    <button id="pullBtn">Extract Session Data</button>
+    <button id="saveBtn">Save to Sheet</button>
+  </div>
+  <div id="status"></div>
+  <textarea id="outputPrompt" readonly></textarea>
+  <details id="settings">
+    <summary>Google Drive settings</summary>
+    <label for="sheetUrl">Web App URL</label>
+    <input id="sheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+    <label for="sheetSecret">Secret</label>
+    <input id="sheetSecret" type="password" placeholder="Shared secret from Code.gs">
+    <button id="saveSettings">Save settings</button>
+  </details>
+  <script src="popup.js"></script>
+</body>
+</html>
