@@ -4,10 +4,9 @@ This file explains how James's TrackMan golf session data gets into Google Drive
 
 ## Accounts and locations
 
-- **Development account:** `jameshahn.dev@gmail.com`. All building happens here: Apps Script, Drive files, and GitHub.
-- **Session files folder:** [TrackMan Sessions](https://drive.google.com/drive/folders/1sxvBM-Mt9hL-v0nrOKB7dgV14FA7JsdW) in the jameshahn.dev Drive (folder id `1sxvBM-Mt9hL-v0nrOKB7dgV14FA7JsdW`). Read session data from this folder only.
-- **Apps Script:** a standalone web app, deployed while signed in as jameshahn.dev@gmail.com (Execute as: Me, access: Anyone). It must run as the folder's owner or it can't save files.
-- **Old locations (ignore):** earlier copies of the Oct 29 file were left in `!Golf` (crzysurf@gmail.com) and in the My Drive of mr.james.hahn@gmail.com. They're duplicates, not separate sessions.
+- **Account:** everything (Apps Script, Drive files) lives in the player's own Google account.
+- **Session files folder:** `TrackMan Sessions` in that Drive. Read session data from this folder only.
+- **Apps Script:** a standalone web app, deployed by the player (Execute as: Me, access: Anyone).
 
 ## The pipeline
 
@@ -18,7 +17,7 @@ This file explains how James's TrackMan golf session data gets into Google Drive
 3. **Chrome extension "TrackMan AI Data Puller" (v3)**: when James is on a report page, the popup does two things:
    - **Extract Session Data** builds a text prompt (CSV per club, plus AVG and STDDEV rows) and copies it to the clipboard.
    - **Save to Sheet** converts the data to imperial units and Los Angeles local time, then POSTs it to a Google Apps Script web app.
-4. **Apps Script web app** (standalone, deployed as James): it creates **one new Google Sheet per session** in the Drive folder `TrackMan Sessions` in the jameshahn.dev@gmail.com account (folder id `1sxvBM-Mt9hL-v0nrOKB7dgV14FA7JsdW`).
+4. **Apps Script web app** (standalone): it creates **one new Google Sheet per session** in the Drive folder `TrackMan Sessions`.
    - One file = one TrackMan session (one ActivityId).
    - If the same session is saved again, the script finds the existing file by ActivityId (stored in the file description and in the Session Info tab) and overwrites it. It never creates a duplicate.
    - Different sessions always get separate files, even the same club on the same day.
@@ -103,7 +102,7 @@ Shot count, then `Avg` and `SD` (sample std dev) for: Club Speed, Ball Speed, Sm
 
 ## First session on record
 
-[TrackMan 2026-10-29 09-13 Driver](https://docs.google.com/spreadsheets/d/18fEJGtDEGK2tc6Q0LGgIrgLX75omzEJf3hpH7dGJ55s/edit): 30 driver shots at Studio Golf - San Diego, avg carry 187.4 yd, SD 30.0, avg club speed 92.5 mph, avg ball speed 130.2 mph.
+TrackMan 2026-10-29 09-13 Driver: 30 driver shots at Studio Golf - San Diego, avg carry 187.4 yd, SD 30.0, avg club speed 92.5 mph, avg ball speed 130.2 mph.
 
 ## How to read many sessions at once
 
@@ -115,4 +114,4 @@ Shot count, then `Avg` and `SD` (sample std dev) for: Club Speed, Ball Speed, Sm
 ## Change log
 
 - **2026-10-30:** v1 and v2 of the extension. v1 scraped the page and failed because the page has no table. v2 calls TrackMan's API directly and copies an AI prompt to the clipboard.
-- **2026-12-17:** v3. Added Save to Sheet and the Apps Script web app. It first appended to one running Sheet, then switched to one Sheet per session with re-saves matched by ActivityId. Storage moved to the jameshahn.dev@gmail.com Drive folder TrackMan Sessions.
+- **2026-12-17:** v3. Added Save to Sheet and the Apps Script web app. It first appended to one running Sheet, then switched to one Sheet per session with re-saves matched by ActivityId. Storage moved to the Drive folder TrackMan Sessions.

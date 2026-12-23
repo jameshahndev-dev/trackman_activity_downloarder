@@ -4,7 +4,7 @@ The extension has two buttons:
 
 - **Extract Session Data** copies an AI coaching prompt for the open TrackMan report to your clipboard.
 - **Save to Sheet** creates **one new Google Sheet file per session** in your Drive folder
-  `TrackMan Sessions` (folder id `1sxvBM-Mt9hL-v0nrOKB7dgV14FA7JsdW`). Saving the same session again
+  `TrackMan Sessions`. Saving the same session again
   overwrites that session's file instead of making a duplicate.
 
 Each session file is named `TrackMan <date> <HH-MM> <clubs>`, for example
@@ -33,17 +33,17 @@ Units are imperial; times are America/Los_Angeles. Missing measurements are blan
    click **Advanced**, then the link to go to the project.
 7. Copy the **Web app URL**. It ends in `/exec`.
 
-Deploy while signed in as **jameshahn.dev@gmail.com**, which owns the `TrackMan Sessions` folder.
-Deploying from any other account will fail when the script tries to save into the folder.
+Deploy while signed in to the Google account where you want the sessions. The script creates a
+`TrackMan Sessions` folder there on the first save, or uses the one you already own.
 
 If you edit Code.gs later, use **Deploy > Manage deployments > Edit (pencil) > Version: New version > Deploy**
 so the same URL picks up the change.
 
 ## 2. Install or reload the extension
 
-1. Unzip `trackman-ai-extractor.zip`.
+1. On GitHub, click **Code > Download ZIP** and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `trackman-ai-extractor` folder. If it was already installed,
+3. Click **Load unpacked** and choose the unzipped folder. If it was already installed,
    click the reload arrow on its card instead.
 
 ## 3. Connect the extension to the web app
