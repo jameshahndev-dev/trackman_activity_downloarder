@@ -7,7 +7,7 @@
  *     clubs: [...], units, sourceUrl, header: [...], rows: [[...], ...] }
  * rows are in SHOTS_HEADER order, one per shot, already imperial and in LA local time.
  *
- * For each request it creates ONE Google Sheet file for that session in FOLDER_ID,
+ * For each request it creates ONE Google Sheet file for that session in your Drive folder FOLDER_NAME (created if missing),
  * named  "TrackMan <YYYY-MM-DD> <HH-MM> <Club[+Club...]>"  (HH-MM = local start time
  * of the first shot; "Mixed" when there are more than 3 clubs).
  * If a file for the same activityId already exists in the folder, its contents are
@@ -25,7 +25,8 @@
 // CHANGE THIS to your own secret, and enter the same value in the extension's settings.
 const SHARED_SECRET = "CHANGE_ME";
 
-const FOLDER_ID = "1sxvBM-Mt9hL-v0nrOKB7dgV14FA7JsdW";
+// Sessions are saved to this folder in YOUR Drive. It is created on the first save if you do not have it.
+const FOLDER_NAME = "TrackMan Sessions";
 const TIMEZONE = "America/Los_Angeles";
 const SCHEMA_VERSION = "1";
 
@@ -73,7 +74,7 @@ function doPost(e) {
     const startLocal = String(body.sessionStartLocal || rows[0][2] || "");
     const name = fileName_(sessionDate, startLocal, clubs);
 
-    const folder = DriveApp.getFolderById(FOLDER_ID);
+    const folder = getFolder_();
     let file = findExisting_(folder, activityId);
     let ss, status;
     if (file) {
@@ -115,6 +116,12 @@ function doPost(e) {
 
 function doGet() {
   return json_({ ok: true, service: "TrackMan session saver", schema_version: SCHEMA_VERSION });
+}
+
+// Only folders you own, so a folder someone shared with you is never used.
+function getFolder_() {
+  const found = DriveApp.searchFolders("title = '" + FOLDER_NAME + "' and 'me' in owners and trashed = false");
+  return found.hasNext() ? found.next() : DriveApp.createFolder(FOLDER_NAME);
 }
 
 function fileName_(date, startLocal, clubs) {
